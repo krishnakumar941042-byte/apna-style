@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApnaStyle Premium | Luxury Clothing</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-blue: #003366;
+            --accent-blue: #00a8ff;
+            --bg-light: #f8fbff;
+            --dark-text: #051923;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--bg-light); color: var(--dark-text); }
+
+        /* --- Header & Nav --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 8%; background: var(--primary-blue); color: white;
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; }
+        .logo span { color: var(--accent-blue); }
+        .cart-icon { position: relative; cursor: pointer; font-size: 1.3rem; }
+        #cart-count { 
+            position: absolute; top: -8px; right: -10px; background: var(--accent-blue);
+            color: white; font-size: 0.7rem; padding: 2px 6px; border-radius: 50%;
+        }
+
+        /* --- Hero --- */
+        .hero {
+            height: 70vh;
+            background: linear-gradient(rgba(0,51,102,0.7), rgba(0,51,102,0.7)), 
+                        url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            color: white; text-align: center;
+        }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 4rem; margin-bottom: 10px; }
+
+        /* --- Premium Collection --- */
+        .container { padding: 60px 8%; }
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-header h2 { font-size: 2.5rem; color: var(--primary-blue); border-bottom: 3px solid var(--accent-blue); display: inline-block; padding-bottom: 10px; }
+
+        .clothes-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px;
+        }
+        .product-card {
+            background: white; border-radius: 20px; overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: 0.4s;
+        }
+        .product-card:hover { transform: translateY(-15px); }
+        .img-container { height: 400px; overflow: hidden; position: relative; }
+        .product-card img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .product-card:hover img { scale: 1.1; }
+
+        .details { padding: 25px; text-align: center; }
+        .details h3 { font-size: 1.2rem; margin-bottom: 10px; }
+        .price { color: var(--primary-blue); font-weight: 700; font-size: 1.4rem; margin-bottom: 15px; }
+        .btn-add {
+            width: 100%; padding: 12px; border: none; background: var(--primary-blue);
+            color: white; border-radius: 50px; cursor: pointer; font-weight: 600; transition: 0.3s;
+        }
+        .btn-add:hover { background: var(--accent-blue); box-shadow: 0 5px 15px rgba(0,168,255,0.4); }
+
+        /* --- Services --- */
+        .services { background: white; padding: 60px 8%; display: flex; justify-content: space-around; flex-wrap: wrap; gap: 20px; text-align: center; }
+        .service-box i { font-size: 2.5rem; color: var(--accent-blue); margin-bottom: 15px; }
+
+        /* --- Payment Modal --- */
+        .modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); display: none; justify-content: center; align-items: center; z-index: 3000;
+        }
+        .modal-content {
+            background: white; padding: 40px; border-radius: 20px; max-width: 450px; width: 90%; text-align: center;
+        }
+        .payment-number { font-size: 1.8rem; font-weight: bold; color: var(--primary-blue); margin: 20px 0; letter-spacing: 2px; }
+
+        /* --- Cart Sidebar --- */
+        .cart-sidebar {
+            position: fixed; top: 0; right: -450px; width: 400px; height: 100%;
+            background: white; z-index: 2000; box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+            transition: 0.5s; padding: 30px;
+        }
+        .cart-sidebar.active { right: 0; }
+        .cart-item { display: flex; justify-content: space-between; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid #eee; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Apna<span>Style</span></div>
+        <div class="cart-icon" onclick="toggleCart()">
+            <i class="fas fa-shopping-bag"></i>
+            <span id="cart-count">0</span>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>Luxury Clothes</h1>
+        <p>Premium Fabric • Custom Fit • Exclusive Collection</p>
+    </header>
+
+    <section class="services">
+        <div class="service-box">
+            <i class="fas fa-shipping-fast"></i>
+            <h3>Express Shipping</h3>
+            <p>Delivered within 24 hours</p>
+        </div>
+        <div class="service-box">
+            <i class="fas fa-user-shield"></i>
+            <h3>Secure Payment</h3>
+            <p>Verified Transactions</p>
+        </div>
+        <div class="service-box">
+            <i class="fas fa-award"></i>
+            <h3>Premium Quality</h3>
+            <p>100% Authentic Fabric</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="section-header">
+            <h2>The Premium Collection</h2>
+        </div>
+        <div class="clothes-grid" id="clothes-grid">
+            </div>
+    </div>
+
+    <div class="modal" id="payment-modal">
+        <div class="modal-content">
+            <i class="fas fa-shield-alt fa-3x" style="color:var(--accent-blue)"></i>
+            <h2 style="margin-top:15px">Complete Payment</h2>
+            <p>Please pay via UPI or Bank Transfer to:</p>
+            <div class="payment-number">6398234817</div>
+            <p style="font-size: 0.9rem; color: #666;">Send screenshot to WhatsApp for confirmation.</p>
+            <button class="btn-add" style="margin-top:20px" onclick="closePayment()">Payment Completed</button>
+        </div>
+    </div>
+
+    <div class="cart-sidebar" id="cart-sidebar">
+        <h3>Your Premium Selection</h3>
+        <hr style="margin: 20px 0;">
+        <div id="cart-items"></div>
+        <div style="margin-top: auto;">
+            <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:20px;">
+                <span>Total:</span>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <button class="btn-add" onclick="showPayment()">Proceed to Checkout</button>
+            <button class="btn-add" style="background:#ccc; margin-top:10px" onclick="toggleCart()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        const clothes = [
+            { id: 1, name: "Premium Midnight Tuxedo", price: 299.99, img: "https://as1.ftcdn.net/jpg/03/48/29/04/1000_F_348290463_E22bfJYLNWrKKzHIVsEanwwDV6ZPyKP2.jpg" },
+            { id: 2, name: "Velvet Azure Dinner Jacket", price: 185.00, img: "https://images.unsplash.com/photo-1593032465175-481ac7f401a0?auto=format&fit=crop&w=500&q=80" },
+            { id: 3, name: "Italian Silk Summer Shirt", price: 95.00, img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=500&q=80" },
+            { id: 4, name: "Classic Navy Overcoat", price: 350.00, img: "https://images.unsplash.com/photo-1539533318448-4dd0c143e735?auto=format&fit=crop&w=500&q=80" },
+            { id: 5, name: "Premium Wool Trousers", price: 120.00, img: "https://images.unsplash.com/photo-1624371414361-e6e9ef040033?auto=format&fit=crop&w=500&q=80" },
+            { id: 6, name: "Signature Blue Cufflinks Set", price: 45.00, img: "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=500&q=80" }
+        ];
+
+        let cart = [];
+
+        function init() {
+            const grid = document.getElementById('clothes-grid');
+            grid.innerHTML = clothes.map(item => `
+                <div class="product-card">
+                    <div class="img-container">
+                        <img src="${item.img}" alt="${item.name}">
+                    </div>
+                    <div class="details">
+                        <h3>${item.name}</h3>
+                        <p class="price">$${item.price.toFixed(2)}</p>
+                        <button class="btn-add" onclick="addToCart(${item.id})">
+                            <i class="fas fa-cart-plus"></i> Add To Cart
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(id) {
+            const product = clothes.find(p => p.id === id);
+            cart.push(product);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            document.getElementById('cart-count').innerText = cart.length;
+            const cartList = document.getElementById('cart-items');
+            cartList.innerHTML = cart.map((item, index) => `
+                <div class="cart-item">
+                    <span>${item.name}</span>
+                    <span>$${item.price}</span>
+                    <i class="fas fa-times" style="color:red; cursor:pointer" onclick="remove(${index})"></i>
+                </div>
+            `).join('');
+            
+            const total = cart.reduce((acc, curr) => acc + curr.price, 0);
+            document.getElementById('cart-total').innerText = `$${total.toFixed(2)}`;
+        }
+
+        function remove(idx) {
+            cart.splice(idx, 1);
+            updateCartUI();
+        }
+
+        function toggleCart() {
+            document.getElementById('cart-sidebar').classList.toggle('active');
+        }
+
+        function showPayment() {
+            if (cart.length === 0) return alert("Add some clothes to your cart first!");
+            document.getElementById('payment-modal').style.display = 'flex';
+        }
+
+        function closePayment() {
+            alert("Payment Confirmation Pending. Our agent will verify your transaction shortly.");
+            document.getElementById('payment-modal').style.display = 'none';
+            cart = [];
+            updateCartUI();
+            toggleCart();
+        }
+
+        init();
+    </script>
+</body>
+</html>
